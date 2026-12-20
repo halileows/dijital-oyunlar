@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dijital oyunlarımız</title>
+<meta name="description" content="Okul öncesi için hazırlanmış on HTML eğitsel oyunun bulunduğu oyun merkezi. Kartlara dokununca oyun açılır. Altta tasarım ilkeleri ve kendi oyununu yapmak için kopyalanabilir bir yapay zekâ istemi var. Turuncu ve koyu kahve tonlarında, oyun kartlı bir sayfa.">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d140d);--ink:light-dark(#2b1d12,#f6ead9);--mut:light-dark(#6b5643,#c9b49c);--card:light-dark(#fff4e3,#2c2016);--or:#e8762a;--teal:#2a9d8f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+header{background:#2b1d12;color:#fff;padding:40px 20px 34px}.in{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 10px;font-weight:900}header p{margin:0;color:#f2c98d;max-width:60ch}
+section{padding:34px 20px}h2{font-size:30px;margin:0 0 16px;font-weight:900}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.g{display:flex;flex-direction:column;background:var(--card);border-radius:18px;overflow:hidden;color:inherit;text-decoration:none;padding-bottom:14px;transition:transform .15s}.g:hover,.g:focus-visible{transform:translateY(-3px);outline:3px solid var(--or)}
+.g img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;margin-bottom:10px}.g .w{margin:0 14px;color:var(--or);font-weight:800;font-size:14px}.g b{margin:2px 14px;font-size:19px;line-height:1.2}.g .d{margin:4px 14px 0;color:var(--mut);font-size:15px}
+ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}li{background:var(--card);border-radius:14px;padding:14px 16px}li b{display:block;color:var(--teal);font-size:17px}li span{color:var(--mut);font-size:15px}
+pre{white-space:pre-wrap;background:#2b1d12;color:#f6ead9;padding:18px;border-radius:14px;font:14px/1.5 ui-monospace,monospace;max-height:420px;overflow:auto}
+button{font:800 16px Nunito,sans-serif;background:var(--or);color:#fff;border:0;border-radius:12px;padding:12px 20px;min-height:44px;cursor:pointer;margin-bottom:12px}
+.note{color:var(--mut);font-size:14px}footer{padding:20px;color:var(--mut);font-size:14px;text-align:center}
+</style></head><body>
+<header><div class="in"><h1>Dijital oyunlarımız</h1><p>Okul öncesi için yapay zekâ ile tasarladığımız 10 HTML oyunu. Bir karta dokun, oyun açılsın. Oyunlar akıllı tahta için yapıldı, en iyi bilgisayar ya da tablette çalışır.</p></div></header>
+<section><div class="in"><h2>Oyunlar</h2><div class="grid"><a class="g" href="g01.html"><img src="img/01.jpg" alt="" loading="lazy"><span class="w">1. hafta</span><b>Mehmet Amca’nın Kelebek Bahçesi</b><span class="d">Araçlar, yaşam döngüsü ve örüntü tamamlama</span></a><a class="g" href="g02.html"><img src="img/02.jpg" alt="" loading="lazy"><span class="w">1. hafta</span><b>Mehmet Amca’nın Kelebek Vadisi</b><span class="d">3B vadide kelebekleri ve aşamaları bul, gözlemle</span></a><a class="g" href="g03.html"><img src="img/03.jpg" alt="" loading="lazy"><span class="w">2. hafta</span><b>Ateşi Keşfediyorum</b><span class="d">Ateş üçgeni ve mum deneyi: tahmin et, dene, öğren</span></a><a class="g" href="g04.html"><img src="img/04.jpg" alt="" loading="lazy"><span class="w">2. hafta</span><b>Resmin İçine Gir</b><span class="d">Astrup’un şenlik ateşi tablosunun içinde gezin</span></a><a class="g" href="g05.html"><img src="img/05.jpg" alt="" loading="lazy"><span class="w">3. hafta</span><b>Frida Kahlo Müzesi</b><span class="d">Dönen galeri, eser künyesi ve yakından inceleme</span></a><a class="g" href="g06.html"><img src="img/06.jpg" alt="" loading="lazy"><span class="w">4. hafta</span><b>Kamarasaurus İskeleti</b><span class="d">9 fosil parçasını sürükleyip iskeleti tamamla</span></a><a class="g" href="g07.html"><img src="img/07.jpg" alt="" loading="lazy"><span class="w">4. hafta</span><b>Yüzey ve Toprak</b><span class="d">9’un parçaları: yüzeyde kaç, toprakta kaç?</span></a><a class="g" href="g08.html"><img src="img/08.jpg" alt="" loading="lazy"><span class="w">Su teması</span><b>Suyun Halleri</b><span class="d">Soğut, ısıt, büyüteçle bak: buz, su, buhar</span></a><a class="g" href="g09.html"><img src="img/09.jpg" alt="" loading="lazy"><span class="w">Su teması</span><b>Su Damlalarının Yolculuğu</b><span class="d">Eğim arttıkça su daha mı hızlı akar?</span></a><a class="g" href="g10.html"><img src="img/10.jpg" alt="" loading="lazy"><span class="w">Su teması</span><b>Suyun Sesi</b><span class="d">Nevşehir’de tarlalara doğru sulama yöntemini seç</span></a></div></div></section>
+<section><div class="in"><h2>Tasarım ilkelerimiz</h2><ul><li><b>Önce çocuk düşünür</b><span>Sayaç ve ipucu başta gizli, çocuk tahmin edip dener.</span></li><li><b>Bilimsel doğruluk</b><span>Her bilgi kaynaktan kontrol edildi.</span></li><li><b>Gerçek fotoğraf</b><span>Lisanslı, kaynağı yazılı görseller.</span></li><li><b>Kurgu ile gerçek ayrı</b><span>Karakterler hikâye karakteri olarak tanıtılır.</span></li><li><b>Çocuk aktif</b><span>Dokun, sürükle, yürü, karar ver.</span></li><li><b>Akıllı tahtaya uygun</b><span>Büyük düğmeler, tam ekran, sürükleme.</span></li><li><b>Herkese uygun</b><span>İpucu düğmesi, görsel ve sesli yönerge.</span></li><li><b>Tek dosya, internetsiz</b><span>Flaş bellekten açılır.</span></li><li><b>Kısa ve odaklı</b><span>Somut etkinliğin yanında birkaç dakika.</span></li><li><b>Sakin tasarım</b><span>Süre baskısı, reklam, ani ses yok.</span></li></ul></div></section>
+<section><div class="in"><h2>Kendi oyununu yap: hazır istem</h2><p>Aşağıdaki metni kopyala, köşeli parantezleri kendi etkinliğine göre doldur ve Claude gibi bir yapay zekâ sohbetine yapıştır.</p>
+<button id="cp">Metni kopyala</button><pre id="pr">Sen okul öncesi eğitimde deneyimli bir öğretmen ve dikkatli bir web geliştiricisisin. Benimle birlikte akıllı tahtada oynanacak bir dijital eğitsel oyun tasarlayacaksın.
+
+ETKİNLİK BİLGİLERİ
+- Konu: [ör. kelebeğin yaşam döngüsü]
+- Yaş grubu ve sınıf: [ör. 60-72 ay, 15 çocuk]
+- Programdaki öğrenme çıktısı: [Maarif Modeli kodu ve ifadesi]
+- Oyunun etkinlikteki yeri: [ör. giriş, deneme, pekiştirme] ve süresi: [ör. 5-8 dakika]
+- Karakter (varsa): [ör. entomolog Mehmet Amca, kurgusal]
+
+TASARIM İLKELERİMİZ (hepsine uy)
+1. Önce çocuk düşünür: Cevabı veren sayaçlar, ipuçları ve doğru-yanlış işaretleri başta gizli olsun. Çocuk tahmin etsin, denesin, sonra kontrol etsin. Yanlış denemede ceza yok, nazik bir geri bildirim olsun (&quot;Olmadı, şekline dikkat edelim&quot;).
+2. Bilimsel doğruluk: Her bilgi doğru ve yaşa uygun olsun. Emin olmadığın bilgiyi yazma, bana sor. Basitleştir ama yanlış öğretme.
+3. Gerçek fotoğraf: Canlı, nesne ve eserler için gerçek fotoğraf kullan (Wikimedia Commons, müze arşivleri). Her fotoğrafın lisansını ve sahibini küçük yazıyla göster. Telifli şarkı, görsel ya da karakter kullanma.
+4. Kurgu ile gerçek ayrı: Karakter bir hikâye karakteri olarak tanıtılsın. Gerçek bir müze ya da kişi gibi gösterme.
+5. Çocuk aktif olsun: Dokunma, sürükleme, seçme, yürüme gibi eylemler olsun. Sadece izlenen bir video olmasın.
+6. Akıllı tahtaya uygun: Büyük düğmeler (en az 70 piksel), büyük ve okunaklı Türkçe yazı, hem dokunarak hem sürükleyerek çalışsın, tam ekran düğmesi olsun.
+7. Herkese uygun: Okuma bilmeyen çocuk için sesli yönerge veya görsel ipucu olsun. Renk tek başına bilgi taşımasın. Zorlanan çocuk için &quot;İpucu&quot; düğmesi olsun.
+8. Tek dosya, internetsiz: Her şey tek bir HTML dosyasında olsun (görseller ve sesler içine gömülü). Flaş bellekten çift tıklayınca açılsın.
+9. Kısa ve odaklı: Oyun tek bir öğrenme çıktısına hizmet etsin ve birkaç dakikada bitsin. Dijital oyun; somut materyal, beden ve hareketle yapılan etkinliğin yerine değil, yanında kullanılacak.
+10. Sakin tasarım: Göz yoran yanıp sönme, ani yüksek ses, reklam, puan yarışı ve süre baskısı olmasın.
+
+ÇALIŞMA ŞEKLİMİZ
+- Önce kodu yazma. Bana oyunun akışını adım adım anlat: çocuk ekranda ne görür, ne yapar, ne düşünür, öğretmen ne sorar.
+- Ben onaylayınca HTML, CSS ve JavaScript ile tek dosya olarak yaz.
+- Sonra oyunu kendin test et: yanlış hamleleri de dene, hataları düzelt.
+- Son olarak öğretmen için kısa bir kullanım notu yaz: oyundan önce ve sonra sorulabilecek açık uçlu sorular dahil.
+</pre><p class="note">Hazırlayanlar: Halil Efe Pekpazar ve Jülide Canbolat · Ankara Üniversitesi Okul Öncesi Öğretmenliği</p></div></section>
+<footer>Fotoğraf kaynakları ve lisansları her oyunun içinde yazılıdır.</footer>
+<script>{const b=document.getElementById('cp');b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('pr').textContent);b.textContent='Kopyalandı'}catch(e){b.textContent='Metni seçip kopyalayın'}setTimeout(()=>b.textContent='Metni kopyala',2500)})}</script>
+</body></html>

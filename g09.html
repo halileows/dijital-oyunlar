@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Su Damlalarının Yolculuğu</title>
+<meta name="claude:search" content="Okul öncesi çocuklar için etkileşimli bir bilim oyunu: üzerine asetat yapıştırılmış üç mukavva tahta düz, eğimli ve dik konumda durur, çocuk tahtaları elle eğip bardaktan su dökerek suyun oluğa ne kadar hızlı ulaştığını gözlemler. Tahmin et ve yarıştır bölümü, kronometre, hız hayvanları ve oluklarda biriken su vardır. Ahşap masa, oluklu mukavva ve parlak asetatla gerçekçi bir deney düzeneği gibi görünür.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#bfe6fb,#0d2236);--bg2:light-dark(#e9f7ff,#132f49);--ink:light-dark(#173a59,#e6f3ff);--soft:light-dark(#4d6f8c,#a9c6de);--card:light-dark(#ffffff,#183852);--line:light-dark(#d4e8f5,#28506f);--water:#2f9be6;--water2:#8fd0fb;--board:#c99760;--board2:#97693b;--acc:#ff8a1f;--duz:#3aa55d;--egim:#f08a12;--dik:#8a5cd6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:linear-gradient(var(--bg),var(--bg2) 520px);color:var(--ink);font:17px/1.45 "Baloo 2",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:16px;min-height:44px}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="gdefs">
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .32 0 0 0 0 .2 0 0 0 0 .08 0 0 0 .55 0" result="c"/><feComposite in="c" in2="SourceGraphic" operator="in" result="g"/><feBlend in="SourceGraphic" in2="g" mode="multiply"/></filter>
+<filter id="wood" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012 .42" numOctaves="3" seed="9" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .35 0 0 0 0 .2 0 0 0 0 .08 0 0 0 .7 -.1" result="c"/><feComposite in="c" in2="SourceGraphic" operator="in" result="g"/><feBlend in="SourceGraphic" in2="g" mode="multiply"/></filter>
+<filter id="soft" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="3"/></filter>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f1ea"/><stop offset=".85" stop-color="#e6e0d4"/><stop offset="1" stop-color="#d9d1c2"/></linearGradient>
+<linearGradient id="tableTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b27c"/><stop offset="1" stop-color="#c79a62"/></linearGradient>
+<linearGradient id="tableEdge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a87843"/><stop offset="1" stop-color="#7e5529"/></linearGradient>
+<linearGradient id="kraft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6a96f"/><stop offset=".5" stop-color="#c8985d"/><stop offset="1" stop-color="#ad7c45"/></linearGradient>
+<linearGradient id="acet" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity=".35"/><stop offset=".3" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".45" stop-color="#dff2ff" stop-opacity=".45"/><stop offset=".7" stop-color="#ffffff" stop-opacity=".8"/><stop offset="1" stop-color="#e8f6ff" stop-opacity=".4"/></linearGradient>
+<linearGradient id="pvc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9aa6b1"/><stop offset=".18" stop-color="#eef2f5"/><stop offset=".55" stop-color="#d4dbe1"/><stop offset="1" stop-color="#8e9aa6"/></linearGradient>
+<linearGradient id="pvcIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d2da"/><stop offset="1" stop-color="#f3f6f8"/></linearGradient>
+<radialGradient id="bolt"><stop offset="0" stop-color="#f2f2f2"/><stop offset=".6" stop-color="#9aa0a6"/><stop offset="1" stop-color="#5e646a"/></radialGradient>
+<linearGradient id="glassBody" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7c98ae" stop-opacity=".55"/><stop offset=".1" stop-color="#e8f3fa" stop-opacity=".22"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".06"/><stop offset=".9" stop-color="#e8f3fa" stop-opacity=".22"/><stop offset="1" stop-color="#7c98ae" stop-opacity=".55"/></linearGradient>
+<linearGradient id="liq" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3f8fcf" stop-opacity=".8"/><stop offset=".25" stop-color="#8fd0f5" stop-opacity=".6"/><stop offset=".7" stop-color="#6db9ec" stop-opacity=".62"/><stop offset="1" stop-color="#3a86c4" stop-opacity=".82"/></linearGradient>
+<linearGradient id="glassBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f9fd" stop-opacity=".95"/><stop offset="1" stop-color="#8fb0c8" stop-opacity=".85"/></linearGradient>
+</defs></svg>
+
+<style>
+header{max-width:1240px;margin:0 auto;padding:18px 16px 6px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+h1{margin:0;font-size:clamp(30px,5vw,48px);line-height:1.05;font-weight:800;color:var(--ink)}
+h1 span{color:var(--water)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#again{flex:none;background:var(--card);font-weight:700;padding:4px 14px;box-shadow:0 4px 0 var(--line)}
+.tools button{padding:6px 16px;font-weight:700;background:var(--card);box-shadow:0 3px 0 var(--line)}
+#race{background:var(--acc);color:#fff;box-shadow:0 4px 0 #c7600a;font-size:19px}
+#stars{font-weight:800;font-size:20px;padding:4px 14px;background:var(--card);border-radius:16px;box-shadow:0 3px 0 var(--line)}
+.guide{max-width:1240px;margin:6px auto 0;padding:0 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cloud{flex:none;width:64px;height:48px}
+#msg{flex:1 1 220px!important;background:var(--card);border-radius:20px;padding:10px 18px;font-size:clamp(18px,2.4vw,22px);font-weight:700;box-shadow:0 4px 0 var(--line);position:relative;flex:1}
+#msg::before{content:"";position:absolute;left:-10px;top:18px;border:10px solid transparent;border-right-color:var(--card);border-left:0}
+</style>
+<header>
+  <h1>Su Damlalarının <span>Yolculuğu</span></h1>
+  <div class="tools">
+    <div id="stars" aria-label="Toplanan yıldız">⭐ 0</div>
+    <button id="race">Tahmin et, yarıştır!</button>
+    <button id="reset">Baştan</button>
+    <button id="sound" aria-pressed="true">Ses: açık</button>
+  </div>
+</header>
+<div class="guide">
+  <svg class="cloud" viewBox="0 0 64 48" aria-hidden="true"><path d="M14 40h36a12 12 0 0 0 0-24 16 16 0 0 0-30-2A13 13 0 0 0 14 40z" fill="#fff" stroke="#9cc9e8" stroke-width="2"/><circle cx="26" cy="27" r="2.6" fill="#173a59"/><circle cx="40" cy="27" r="2.6" fill="#173a59"/><path d="M28 33q5 4 10 0" stroke="#173a59" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+  <div id="msg" role="status" aria-live="polite">Merhaba, ben Bulut! Bir bardağa dokun ve suyu dök.</div>
+  <button id="again" aria-label="Tekrar söyle">Tekrar söyle</button>
+</div>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:16px}
+#boards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+.card{background:var(--card);border-radius:24px;padding:12px 12px 14px;box-shadow:0 6px 0 var(--line);border:4px solid transparent;transition:border-color .2s,transform .2s}
+.head{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.tag{font-weight:800;font-size:24px;padding:0 14px;border-radius:14px;color:#fff;background:var(--duz)}
+.tag.egim{background:var(--egim)}.tag.dik{background:var(--dik)}
+.deg{color:var(--soft);font-weight:700}
+.medal{font-size:30px;min-width:36px;text-align:end}
+.card svg{width:100%;height:auto;display:block;overflow:visible;touch-action:manipulation;border-radius:16px}
+.handle{cursor:grab;touch-action:none}
+.row{display:flex;gap:10px;align-items:center}
+.cup{flex:none;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bfe7ff,var(--water) 60%,#1c6fb3);color:#fff;font-weight:800;box-shadow:0 5px 0 #17609c;touch-action:none;display:grid;place-items:center;line-height:1.1;font-size:17px}
+.cup svg{width:34px;height:40px}
+.res{flex:1;display:grid;gap:2px}
+.timer{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.speed{font-size:19px;font-weight:700;color:var(--soft);min-height:28px}
+.speed b{font-size:28px;vertical-align:middle}
+body.predicting #boards .card{cursor:pointer;animation:pulse 1.1s infinite}
+body.predicting #boards .card:hover{transform:translateY(-4px)}
+.card.chosen{border-color:var(--acc)!important;animation:none!important}
+@keyframes pulse{50%{border-color:var(--acc)}}
+.ghost{position:fixed;pointer-events:none;width:44px;height:55px;transform:translate(-50%,-60%);z-index:9}
+#count{position:fixed;inset:0;display:none;place-items:center;font-size:min(40vw,220px);font-weight:800;color:var(--acc);text-shadow:0 6px 0 #c7600a;pointer-events:none;z-index:8}
+.conf{position:fixed;top:-40px;font-size:30px;pointer-events:none;animation:fall 2.4s linear forwards;z-index:9}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.view[hidden]{display:none}
+.nav{display:flex;justify-content:flex-end;margin-top:20px}
+.nav.back{justify-content:flex-start;margin:0 0 10px}
+.nav button{background:var(--ink);color:var(--card);font-weight:800;font-size:21px;padding:8px 22px;box-shadow:0 4px 0 var(--soft)}
+.free .card{border-color:var(--acc);display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);grid-template-areas:"head head" "svg angle" "svg row";gap:10px 24px;align-content:start;padding:18px 22px 22px}
+.free .head{grid-area:head}.free .card>svg{grid-area:svg;max-height:calc(100vh - 320px);min-height:260px}
+.free .angle{grid-area:angle;align-self:end;flex-wrap:wrap}.free .row{grid-area:row;align-self:start}
+.free .angle output{font-size:56px;width:100%;order:-1;text-align:start}
+.free .cup{width:120px;height:120px;font-size:20px}.free .timer{font-size:36px}
+@media(max-width:760px){.free .card{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "svg" "angle" "row"}.free .angle output{font-size:32px;width:auto;order:0}}
+.angle{display:flex;gap:8px;align-items:center;margin:2px 0 10px}
+.angle input{flex:1;accent-color:var(--acc);height:44px}
+.angle button{flex:none;width:48px;font-size:26px;font-weight:800;background:var(--bg2)}
+.angle output{flex:none;min-width:64px;text-align:center;font-size:28px;font-weight:800}
+</style>
+<main>
+  <section class="view" id="v1">
+    <div id="boards"></div>
+    <div class="nav"><button id="toFree">Sonraki sayfa: Kendi tahtam →</button></div>
+  </section>
+  <section class="view" id="v2" hidden>
+  <div class="nav back"><button id="toMain">← Üç tahtaya dön</button></div>
+  <div class="freebox">
+    <div id="freewrap" class="free"></div>
+  </div>
+  </section>
+</main>
+<div id="count"></div>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const HX=215,HY=232,L=180,T=14,GROUND=288,MU=0.14,K=0.55,CRIT=10;
+const S0=-L+22,SEND=-4;
+const state={phase:'free',predict:null,arrivals:0,done:0,stars:0,sound:true,winner:null};
+const $=id=>document.getElementById(id);
+const msgEl=$('msg');
+
+
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function label(a){return a<=CRIT?'Düz':a>=80?'Dik':'Eğimli'}
+function cls(a){return a<=CRIT?'':a>=80?'dik':'egim'}
+
+/* ---------- ses ---------- */
+let ac;
+
+/* gerçekçi su sesi: kahverengi gürültü + filtre + kabarcık (Minnaert) sesleri */
+let noiseBuf=null;
+function actx(){ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(!noiseBuf){const n=ac.sampleRate*2,bf=ac.createBuffer(1,n,ac.sampleRate),d=bf.getChannelData(0);let l=0;for(let i=0;i<n;i++){l=(l+.02*(Math.random()*2-1))/1.02;d[i]=l*3.5}noiseBuf=bf}return ac}
+function bubble(c,t,vol){const o=c.createOscillator(),g=c.createGain(),f=R2(500,1500),d=R2(.04,.09);o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*R2(1.3,1.8),t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.004);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d+.02)}
+const R2=(a,b)=>a+Math.random()*(b-a);
+function waterSound(dur,vol,center){
+  if(!state.sound)return;
+  try{const c=actx(),t=c.currentTime,src=c.createBufferSource();src.buffer=noiseBuf;src.loop=true;
+    const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=220;
+    const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=center||1000;bp.Q.value=.7;
+    const lfo=c.createOscillator(),lg=c.createGain();lfo.frequency.value=R2(5,9);lg.gain.value=(center||1000)*.35;lfo.connect(lg).connect(bp.frequency);
+    const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.12);g.gain.setValueAtTime(vol,t+Math.max(.15,dur-.3));g.gain.linearRampToValueAtTime(0,t+dur);
+    src.connect(hp).connect(bp).connect(g).connect(c.destination);src.start(t);src.stop(t+dur+.05);lfo.start(t);lfo.stop(t+dur+.05);
+    const nb=Math.round(dur*9);for(let k=0;k<nb;k++)bubble(c,t+R2(.05,dur-.05),vol*.35);
+  }catch(e){}
+}
+const LINES={"giris": "Merhaba, ben Bulut! Bir bardağa dokun ve suyu dök.", "duz": "Su nereye gitti? Sence neden kıpırdamadı?", "egimli": "Su aşağı kaydı! Sence neden aktı?", "dik": "Vay, çok hızlı indi! Sence neden bu kadar hızlı?", "tahmin": "Sence hangi su önce varır? Bir tahtaya dokun.", "secim": "Hadi bakalım!", "sayim": "Üç... İki... Bir... Dök!", "dogru": "Tahminin tuttu! Sence neden en hızlısı dik tahta?", "yanlis": "Hımm, dik tahta önce vardı. Sence neden?", "bastan": "Hadi yeniden deneyelim!", "serbest": "Tahtayı eğ, sonra suyu dök.", "s_duz": "Su gitmedi. Ne yaparsak akar sence?", "s_biraz": "Su yavaş yavaş aktı. Daha çok eğersek ne olur?", "s_cok": "Su hızlı aktı! Dik olursa ne olur sence?", "s_dik": "Şırak diye indi! Hangisi en hızlıydı sence?"};
+let cur=null,curKey='giris';
+const VOICE_READY=false;
+function play(k){try{if(cur)cur.pause();cur=null;if(!state.sound||!k||(!VOICE_READY&&k!=='sayim'))return;cur=new Audio('ses/'+k+'.mp3');cur.play().catch(()=>{})}catch(e){}}
+function say(t){msgEl.textContent=LINES[t]||t;curKey=LINES[t]?t:null;play(curKey)}
+
+/* ---------- tahtalar ---------- */
+/* ---------- gerçekçi dokular (bir kez üretilir) ---------- */
+const DX=12,DY=-15;
+function tex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');draw(x,w,h);return c.toDataURL('image/png')}
+const R=(a,b)=>a+Math.random()*(b-a);
+function speckle(x,w,h,n,cols){for(let k=0;k<n;k++){x.fillStyle=cols[k%cols.length];x.fillRect(Math.random()*w,Math.random()*h,R(.6,1.6),R(.6,1.6))}}
+const kraftURL=tex(256,96,(x,w,h)=>{
+  x.fillStyle='#c99a5e';x.fillRect(0,0,w,h);
+  for(let k=0;k<14;k++){const cx=R(0,w),cy=R(0,h),g=x.createRadialGradient(cx,cy,0,cx,cy,R(20,60));g.addColorStop(0,`rgba(${Math.random()<.5?'120,80,35':'230,190,140'},.13)`);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,w,h)}
+  for(let k=0;k<900;k++){x.strokeStyle=Math.random()<.6?`rgba(95,60,25,${R(.08,.22)})`:`rgba(250,225,185,${R(.1,.28)})`;x.lineWidth=R(.4,1);const a=R(-.5,.5),l=R(2,8),px=R(0,w),py=R(0,h);x.beginPath();x.moveTo(px,py);x.lineTo(px+Math.cos(a)*l,py+Math.sin(a)*l);x.stroke()}
+  speckle(x,w,h,2200,['rgba(80,50,20,.25)','rgba(255,235,200,.25)','rgba(60,35,10,.35)']);
+});
+const woodURL=tex(512,128,(x,w,h)=>{
+  const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#d8ae78');g.addColorStop(1,'#c4945c');x.fillStyle=g;x.fillRect(0,0,w,h);
+  for(let k=0;k<70;k++){const y0=R(0,h),amp=R(1,5),fr=R(.004,.015),ph=R(0,6);x.strokeStyle=`rgba(${Math.random()<.7?'110,62,24':'240,200,150'},${R(.08,.3)})`;x.lineWidth=R(.4,2.2);x.beginPath();for(let px=0;px<=w;px+=4){const py=y0+Math.sin(px*fr+ph)*amp+Math.sin(px*fr*3.1)*amp*.3;px?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()}
+  for(let k=0;k<2;k++){const cx=R(40,w-40),cy=R(20,h-20);for(let r=10;r>1;r-=2){x.strokeStyle=`rgba(100,55,20,${.12+.04*(10-r)})`;x.lineWidth=1;x.beginPath();x.ellipse(cx,cy,r*2.2,r*.8,0,0,7);x.stroke()}}
+  speckle(x,w,h,1500,['rgba(90,50,20,.18)','rgba(255,230,190,.15)']);
+});
+const wallURL=tex(256,256,(x,w,h)=>{
+  x.fillStyle='#efe8dc';x.fillRect(0,0,w,h);
+  speckle(x,w,h,3500,['rgba(120,105,85,.08)','rgba(255,255,255,.2)']);
+});
+document.getElementById('gdefs').insertAdjacentHTML('beforeend',`
+<pattern id="pWall" patternUnits="userSpaceOnUse" width="256" height="256"><image href="${wallURL}" width="256" height="256"/></pattern>
+<pattern id="pWoodTop" patternUnits="userSpaceOnUse" width="512" height="128" patternTransform="scale(.7 .25)"><image href="${woodURL}" width="512" height="128"/></pattern>
+<pattern id="pWoodEdge" patternUnits="userSpaceOnUse" width="512" height="128" patternTransform="scale(.7 .2)"><image href="${woodURL}" width="512" height="128"/></pattern>
+<pattern id="pKraftEdge" patternUnits="userSpaceOnUse" width="256" height="96" patternTransform="scale(.5)"><image href="${kraftURL}" width="256" height="96"/></pattern>
+<pattern id="pKraftTop" patternUnits="userSpaceOnUse" width="256" height="96" patternTransform="scale(.5 .012)"><image href="${kraftURL}" width="256" height="96"/></pattern>
+<linearGradient id="shadeTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".12"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient>
+<linearGradient id="edgeShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+<linearGradient id="acetTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".1"/><stop offset=".22" stop-color="#fff" stop-opacity=".5"/><stop offset=".3" stop-color="#e9f6ff" stop-opacity=".12"/><stop offset=".62" stop-color="#fff" stop-opacity=".08"/><stop offset=".7" stop-color="#fff" stop-opacity=".42"/><stop offset=".76" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#dff2ff" stop-opacity=".2"/></linearGradient>
+<linearGradient id="rivG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#145f9f" stop-opacity=".95"/><stop offset=".22" stop-color="#3f9be0" stop-opacity=".85"/><stop offset=".5" stop-color="#7cc6f2" stop-opacity=".8"/><stop offset=".78" stop-color="#3a95dc" stop-opacity=".86"/><stop offset="1" stop-color="#125a98" stop-opacity=".95"/></linearGradient>
+<linearGradient id="dowel" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a5128"/><stop offset=".4" stop-color="#b78450"/><stop offset="1" stop-color="#6d4520"/></linearGradient>`);
+
+const FIXED=[0,35,90];
+const boards=FIXED.map((a,i)=>makeBoard(i,a,false));
+boards.push(makeBoard(3,45,true));
+const fixedBoards=boards.slice(0,3);
+
+function makeBoard(i,angle,free){
+  const b={i,angle,free,running:false,token:0,level:0,time:null};
+  const card=document.createElement('div');card.className='card';card.dataset.i=i;
+  card.innerHTML=`<div class="head"><span class="tag">Düz</span><span class="deg"></span><span class="medal"></span></div>
+  <svg viewBox="0 0 320 300" role="img" aria-label="Mukavva tahta, asetat ve oluk"></svg>
+  ${free?`<div class="angle"><button class="minus" aria-label="1 derece azalt">−</button><input type="range" id="freeAngle" min="0" max="90" step="1" value="${angle}" aria-label="Tahtanın açısı"><button class="plus" aria-label="1 derece artır">+</button><output>${angle}°</output></div>`:''}
+  <div class="row"><button class="cup" aria-label="Su dök"><svg viewBox="-16 -38 32 40" aria-hidden="true"><path d="M-13,-34 L13,-34 L10,0 L-10,0Z" fill="#ffffff" stroke="#8db9d8" stroke-width="2.5"/><path d="M-11.4,-22 L11.4,-22 L9.8,-1.5 L-9.8,-1.5Z" fill="#9fdcff"/></svg>Su dök</button>
+  <div class="res"><div class="timer">0,0 sn</div><div class="speed">Hazır!</div></div></div>`;
+  $(free?'freewrap':'boards').appendChild(card);
+  if(!free)card.querySelector('svg').setAttribute('viewBox','16 4 300 296');
+  Object.assign(b,{card,svg:card.querySelector('svg'),tag:card.querySelector('.tag'),deg:card.querySelector('.deg'),medal:card.querySelector('.medal'),timer:card.querySelector('.timer'),speed:card.querySelector('.speed'),cup:card.querySelector('.cup'),range:card.querySelector('input'),out:card.querySelector('output'),steppers:[...card.querySelectorAll('.angle button')]});
+  const s=b.svg;
+  const defs=el('defs',{},s);
+  const ag=el('linearGradient',{id:'ac'+i,x1:0,y1:0,x2:0,y2:1},defs);
+  el('stop',{offset:0,'stop-color':'#ffffff','stop-opacity':.95},ag);el('stop',{offset:1,'stop-color':'#b9e4ff','stop-opacity':.8},ag);
+  const wg=el('linearGradient',{id:'wg'+i,x1:0,y1:0,x2:0,y2:1},defs);
+  el('stop',{offset:0,'stop-color':'#5aaeea'},wg);el('stop',{offset:1,'stop-color':'#1d6fb5'},wg);
+  const cp=el('clipPath',{id:'oc'+i},defs);
+  el('path',{d:'M203,240 L203,268 Q203,277 212,277 L280,277 Q289,277 289,268 L289,240Z'},cp);
+  // ---- sahne: duvar, ahşap masa (perspektifli) ----
+  el('rect',{x:0,y:0,width:320,height:GROUND-16,rx:14,fill:'url(#pWall)'},s);
+  el('rect',{x:0,y:0,width:320,height:GROUND-16,rx:14,fill:'url(#wall)',opacity:.55},s);
+  el('rect',{x:0,y:GROUND-46,width:320,height:30,fill:'#5a4630',opacity:.05},s);
+  el('path',{d:`M-6,${GROUND+1} L326,${GROUND+1} L326,${GROUND-16} L-6,${GROUND-16}Z`,fill:'url(#pWoodTop)'},s);
+  el('path',{d:`M-6,${GROUND-16} L326,${GROUND-16}`,stroke:'#6f4b26',opacity:.35,'stroke-width':1},s);
+  el('rect',{x:-6,y:GROUND+1,width:332,height:13,rx:2,fill:'url(#pWoodEdge)'},s);
+  el('line',{x1:-6,x2:326,y1:GROUND+1.5,y2:GROUND+1.5,stroke:'#f3d6a8','stroke-width':1.2,opacity:.8},s);
+  b.shadow=el('ellipse',{cx:130,cy:GROUND-6,rx:90,ry:6,fill:'#2b1a0b',opacity:.22,filter:'url(#soft)'},s);
+  el('ellipse',{cx:252,cy:GROUND-5,rx:54,ry:6,fill:'#2b1a0b',opacity:.22,filter:'url(#soft)'},s);
+  // ---- oluk: şeffaf plastik kap (arka duvar + su + ön duvar) ----
+  const U='M197,236 L197,268 Q197,282 212,282 L280,282 Q295,282 295,268 L295,236';
+  el('path',{d:U,transform:`translate(${DX},${DY})`,fill:'#dfe8ef','fill-opacity':.55,stroke:'#8fa0ae','stroke-width':1.4},s);
+  el('path',{d:`M197,236 L${197+DX},${236+DY} M295,236 L${295+DX},${236+DY} M295,282 L${295+DX},${282+DY}`,stroke:'#8fa0ae','stroke-width':1.2},s);
+  b.waterTop=el('path',{d:'',fill:'#5aaeea','fill-opacity':.9,stroke:'#ffffff','stroke-opacity':.7,'stroke-width':.8},s);
+  b.water=el('path',{d:'',fill:`url(#wg${i})`,opacity:.8,'clip-path':`url(#oc${i})`},s);
+  b.waterHi=el('path',{d:'',fill:'none',stroke:'#fff','stroke-width':1.2,opacity:.8},s);
+  b.ripple=el('ellipse',{cx:246,cy:278,rx:0,ry:0,fill:'none',opacity:0},s);
+  el('clipPath',{id:'gc'+i},defs).innerHTML='<path d="M-11.6,-33 L11.6,-33 L9.3,-3.5 L-9.3,-3.5Z"/>';
+  // ---- destek çubuğu ----
+  b.leg=el('line',{stroke:'#9b6b3a','stroke-width':7,'stroke-linecap':'round'},s);
+  b.legHi=el('line',{stroke:'#e2b98a','stroke-width':1.4,'stroke-linecap':'round',opacity:.8},s);
+  // ---- tahtanın üst yüzü (perspektif): kraft mukavva + asetat + akan su ----
+  const top=el('g',{},s);b.top=top;
+  el('rect',{x:-L,y:0,width:L,height:1,fill:'url(#pKraftTop)'},top);
+  el('rect',{x:-L,y:0,width:L,height:1,fill:'url(#shadeTop)'},top);
+  el('rect',{x:-L-1.5,y:-.04,width:L+2.5,height:1.08,fill:'url(#acetTop)',stroke:'#ffffff','stroke-opacity':.9,'stroke-width':.9,'vector-effect':'non-scaling-stroke'},top);
+  b.riv=el('path',{d:'',fill:'url(#rivG)',stroke:'#0f4c80','stroke-opacity':.85,'stroke-width':1.1,'vector-effect':'non-scaling-stroke'},top);
+  b.rivHi=el('path',{d:'',fill:'none',stroke:'#fff','stroke-width':1.4,'stroke-linecap':'round',opacity:.95,'vector-effect':'non-scaling-stroke'},top);
+  b.rivHi2=el('path',{d:'',fill:'none',stroke:'#fff','stroke-width':.7,'stroke-linecap':'round',opacity:.6,'vector-effect':'non-scaling-stroke'},top);
+  // ---- tahtanın ön kesiti: oluklu mukavva ----
+  const g=el('g',{},s);b.g=g;
+  el('rect',{x:-L,y:0,width:L,height:T,fill:'url(#pKraftEdge)'},g);
+  el('rect',{x:-L,y:0,width:L,height:2,fill:'#a87842'},g);
+  el('rect',{x:-L,y:T-2,width:L,height:2,fill:'#a87842'},g);
+  let wave='M'+(-L)+','+(T/2+3.5);for(let x=-L;x<-1;x+=5)wave+=` q1.25,-7 2.5,-7 q1.25,0 2.5,7`;
+  el('path',{d:wave,fill:'none',stroke:'#7d5427','stroke-width':1.1},g);
+  el('rect',{x:-L,y:0,width:L,height:T,fill:'url(#edgeShade)'},g);
+  el('rect',{x:-L,y:0,width:L,height:T,fill:'none',stroke:'#6b4520','stroke-width':.7},g);
+  el('rect',{x:-L-1.5,y:-1.6,width:L+2.5,height:1.6,fill:'#f4fbff',stroke:'#a9cbe0','stroke-width':.4},g);
+  b.film=el('path',{d:''},g);b.filmHi=el('path',{d:''},g);
+  const h=el('g',{class:'handle',transform:`translate(${-L+10},-34)`,tabindex:0,role:'slider','aria-label':'Tahtayı eğ','aria-valuemin':0,'aria-valuemax':90},g);b.handle=h;
+  el('circle',{r:19,fill:'#ff8a1f',stroke:'#fff','stroke-width':3},h);
+  el('path',{d:'M-8,4 L-8,-4 L-13,-4 L-6,-12 L1,-4 L-4,-4 L-4,4Z M4,-4 L4,4 L-1,4 L6,12 L13,4 L8,4 L8,-4Z',fill:'#fff'},h);
+  el('circle',{cx:HX,cy:HY+T/2,r:4.2,fill:'url(#bolt)',stroke:'#4b5157','stroke-width':.8},s);
+  // bardak ve akan su
+  b.pour=el('path',{'pointer-events':'none',d:'',fill:'#3f9be0','fill-opacity':.85,stroke:'#0f4c80','stroke-opacity':.8,'stroke-width':.9},s);
+  b.pourHi=el('path',{'pointer-events':'none',d:'',fill:'none',stroke:'#fff','stroke-width':1.5,'stroke-linecap':'round',opacity:.9},s);
+  b.fall=el('path',{d:'',fill:'#3f9be0','fill-opacity':.85,stroke:'#0f4c80','stroke-opacity':.8,'stroke-width':.9},s);
+  b.fallHi=el('path',{d:'',fill:'none',stroke:'#fff','stroke-width':1.5,'stroke-linecap':'round',opacity:.9},s);
+  b.fx=el('g',{'pointer-events':'none'},s);
+  el('path',{d:'M197,236 L197,268 Q197,282 212,282 L280,282 Q295,282 295,268 L295,236 L289,236 L289,268 Q289,276 280,276 L212,276 Q203,276 203,268 L203,236Z',fill:'url(#pvc)',opacity:.92,stroke:'#7f8b96','stroke-width':.8},s);
+  el('path',{d:'M203,236 L203,268 Q203,276 212,276 L280,276 Q289,276 289,268 L289,236Z',fill:'#eef6fb','fill-opacity':.16},s);
+  el('path',{d:'M206,242 L206,266',stroke:'#fff','stroke-width':2,'stroke-linecap':'round',opacity:.55},s);
+  el('rect',{x:195,y:234,width:102,height:4,rx:2,fill:'#eef3f6',stroke:'#7f8b96','stroke-width':.8},s);
+  el('rect',{x:221,y:282,width:5,height:5,rx:1,fill:'#7c8792'},s);el('rect',{x:266,y:282,width:5,height:5,rx:1,fill:'#7c8792'},s);
+  el('text',{x:246,y:GROUND+11,'text-anchor':'middle','font-size':9,'font-weight':700,fill:'#fff',opacity:.9},s).textContent='oluk';
+  b.glass=el('g',{opacity:0,'pointer-events':'none'},s);
+  b.glass.innerHTML=`<path d="M-13,-34 L13,-34 L10,0 L-10,0Z" fill="url(#glassBody)"/>
+   <g clip-path="url(#gc${i})"><g class="gw"><rect x="-40" y="-22" width="80" height="80" fill="url(#liq)"/><rect x="-40" y="-22" width="80" height="80" fill="#2f8fdc" opacity=".35"/><line x1="-40" x2="40" y1="-21.4" y2="-21.4" stroke="#2a6a9a" stroke-width=".8" opacity=".55"/><line x1="-40" x2="40" y1="-22.3" y2="-22.3" stroke="#fff" stroke-width="1.1" opacity=".9"/></g></g>
+   <path d="M-11.6,-33 L-9.3,-5 M11.6,-33 L9.3,-5" stroke="#ffffff" stroke-width=".6" opacity=".5" fill="none"/>
+   <path d="M-10,0 L10,0 L10.5,-5.5 L-10.5,-5.5Z" fill="url(#glassBase)"/>
+   <path d="M-7,-2.6 Q0,-4.4 7,-2.6" stroke="#fff" stroke-width=".8" fill="none" opacity=".8"/>
+   <path d="M-13,-34 L13,-34 L10,0 L-10,0Z" fill="none" stroke="#5f7d94" stroke-opacity=".75" stroke-width="1" stroke-linejoin="round"/>
+   <ellipse cx="0" cy="-34" rx="13" ry="2.2" fill="#ffffff" fill-opacity=".15" stroke="#5f7d94" stroke-opacity=".7" stroke-width=".8"/>
+   <ellipse cx="0" cy="-34" rx="11.8" ry="1.5" fill="none" stroke="#fff" stroke-width=".6" opacity=".9"/>
+   <path d="M-10.2,-31 L-7.6,-7 L-5.6,-7 L-8,-31Z" fill="#fff" opacity=".55"/>
+   <path d="M8.9,-30 L7,-9" stroke="#fff" stroke-width=".9" stroke-linecap="round" opacity=".45"/>
+   <circle cx="-6" cy="-31.6" r="1" fill="#fff" opacity=".95"/>`;
+  b.gw=b.glass.querySelector('.gw');
+
+  // olaylar
+  if(!free)h.setAttribute('display','none');
+  if(free){
+    b.range.addEventListener('input',()=>{if(canTilt(b)){setAngle(b,+b.range.value);tiltReset(b)}else b.range.value=b.angle});
+    b.range.addEventListener('change',()=>say(`Tahta ${b.angle} derece.`));
+    b.steppers.forEach((p,k)=>p.addEventListener('click',()=>{if(!canTilt(b))return;setAngle(b,Math.max(0,Math.min(90,b.angle+(k?1:-1))));tiltReset(b);say(`Tahta ${b.angle} derece.`)}));
+  }
+  let drag=false;
+  h.addEventListener('pointerdown',e=>{if(!canTilt(b))return;e.preventDefault();e.stopPropagation();drag=true;h.setPointerCapture(e.pointerId);tiltReset(b)});
+  h.addEventListener('pointermove',e=>{if(!drag)return;const p=svgPt(s,e);let a=Math.atan2(HY-p.y,HX-p.x)*180/Math.PI;if(p.x>HX&&p.y<HY)a=90;a=Math.max(0,Math.min(90,a));setAngle(b,Math.round(a))});
+  const end=()=>{if(!drag)return;drag=false;say(`Tahta ${b.angle} derece.`)};
+  h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end);
+  h.addEventListener('keydown',e=>{if(!canTilt(b))return;const d={ArrowUp:5,ArrowRight:5,ArrowDown:-5,ArrowLeft:-5}[e.key];if(d){e.preventDefault();setAngle(b,Math.max(0,Math.min(90,b.angle+d)));tiltReset(b)}});
+  b.cup.addEventListener('pointerdown',e=>cupDown(b,e));
+  b.cup.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&state.phase==='free'){e.preventDefault();startDrop(b)}});
+  card.addEventListener('click',()=>{if(state.phase==='predict'&&!b.free)choose(b)});
+
+  setAngle(b,angle);
+  return b;
+}
+
+function svgPt(s,e){const p=s.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(s.getScreenCTM().inverse())}
+function toGlobal(b,lx,ly){const r=b.angle*Math.PI/180;return{x:HX+lx*Math.cos(r)-ly*Math.sin(r),y:HY+lx*Math.sin(r)+ly*Math.cos(r)}}
+function canTilt(b){return b.free&&state.phase==='free'}
+function animAngle(b,to){const from=b.angle,t0=performance.now(),id=b.tiltId=(b.tiltId||0)+1;const st=now=>{if(id!==b.tiltId)return;const k=Math.min(1,(now-t0)/600),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;setAngle(b,Math.round(from+(to-from)*e));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
+function tiltReset(b){if(!b.alive)clearRun(b)}
+
+function M(b,u,w){const r=b.angle*Math.PI/180;return{x:HX+u*Math.cos(r)+w*DX,y:HY+u*Math.sin(r)+w*DY}}
+function setAngle(b,a){
+  b.angle=a;
+  b.g.setAttribute('transform',`translate(${HX},${HY}) rotate(${a})`);
+  {const r=a*Math.PI/180;b.top.setAttribute('transform',`matrix(${Math.cos(r)},${Math.sin(r)},${DX},${DY},${HX},${HY})`)}
+  b.handle.setAttribute('aria-valuenow',a);
+  const lp=toGlobal(b,-L+14,T);
+  if(a>75){b.leg.setAttribute('opacity',0);b.legHi.setAttribute('opacity',0)}else{for(const [e,dx] of [[b.leg,0],[b.legHi,-1.5]]){e.setAttribute('opacity',1);e.setAttribute('x1',lp.x+dx);e.setAttribute('y1',lp.y+2);e.setAttribute('x2',lp.x+dx);e.setAttribute('y2',GROUND-3)}}
+  {const ra=a*Math.PI/180,w=L*Math.cos(ra);b.shadow.setAttribute('cx',HX-w/2+DX/2-(a>75?4:0));b.shadow.setAttribute('rx',Math.max(12,w/2+14));}
+  if(b.free){b.tag.textContent='Kendi tahtanı kur';b.tag.className='tag egim';b.deg.textContent='';b.range.value=a;b.out.textContent=a+'°'}
+  else{b.tag.textContent=label(a);b.tag.className='tag '+cls(a);b.deg.textContent=a+'°'}
+}
+
+/* ---------- su dökme ve akış (gerçekçi) ---------- */
+const POUR_IN=450,GROW=160,POUR_LEN=1300,DETACH=220,BACK=350,FADE=250;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const ease=k=>k<.5?2*k*k:1-((-2*k+2)**2)/2;
+function fmt(t){return t.toFixed(1).replace('.',',')+' sn'}
+function q(P0,C,P1,t){const u=1-t;return{x:u*u*P0.x+2*u*t*C.x+t*t*P1.x,y:u*u*P0.y+2*u*t*C.y+t*t*P1.y}}
+/* sivri uçlu, kıvrılan su ipi */
+function streamPath(P0,C,P1,a,bb,w0,w1,wob,ph){
+  if(bb-a<.01)return['',''];
+  const N=14,L=[],R=[],H=[];
+  for(let k=0;k<=N;k++){
+    const t=a+(bb-a)*k/N,p=q(P0,C,P1,t),p2=q(P0,C,P1,Math.min(1,t+.01)),p1=q(P0,C,P1,Math.max(0,t-.01));
+    let dx=p2.x-p1.x,dy=p2.y-p1.y;const d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;
+    const nx=-dy,ny=dx,w=(w0+(w1-w0)*t)/2*(k===0&&a>0?.4:1)*(k===N&&bb<1?.5:1);
+    const o=Math.sin(ph+t*9)*wob*t;
+    L.push([p.x+nx*(w+o),p.y+ny*(w+o)]);R.push([p.x-nx*(w-o),p.y-ny*(w-o)]);H.push([p.x+nx*(w*.35+o),p.y+ny*(w*.35+o)]);
+  }
+  const f=v=>v[0].toFixed(1)+','+v[1].toFixed(1);
+  return['M'+L.map(f).join(' L')+' L'+R.reverse().map(f).join(' L')+'Z','M'+H.slice(1,-2).map(f).join(' L')];
+}
+/* tahta üstündeki su tabakası (yerel koordinat, yüzey y=-5) */
+function filmPath(x0,x1,h){
+  if(x1-x0<1)return['',''];
+  const pts=[];for(let x=x0;x<=x1+.01;x+=2.5)pts.push([x,-5-h(Math.min(x,x1))]);
+  const f=v=>v[0].toFixed(1)+','+v[1].toFixed(1);
+  const hi=pts.slice(1,-2).map(v=>[v[0],v[1]+1.3]);
+  return[`M${x0.toFixed(1)},-5 L`+pts.map(f).join(' L')+` L${x1.toFixed(1)},-5Z`,hi.length>1?'M'+hi.map(f).join(' L'):''];
+}
+function drawWater(b,amp,ph){
+  const top=277-b.level,pts=[];
+  for(let x=203;x<=289;x+=3)pts.push([x,top+Math.sin(ph+x*.21)*amp*Math.exp(-1*((x-246)/30)**2)]);
+  if(b.level<=0){b.water.setAttribute('d','');b.waterTop.setAttribute('d','');b.waterHi.setAttribute('d','');return}
+  const f=v=>v[0].toFixed(1)+','+v[1].toFixed(1);
+  b.water.setAttribute('d','M'+pts.map(f).join(' L')+' L289,281 L203,281Z');
+  const back=pts.map(v=>[v[0]+DX*.9,v[1]+DY*.9+Math.sin(ph*1.3+v[0]*.17)*amp*.3]).reverse();
+  b.waterTop.setAttribute('d','M'+pts.map(f).join(' L')+' L'+back.map(f).join(' L')+'Z');
+  b.waterHi.setAttribute('d','M'+pts.slice(2,-2).map(f).join(' L'));
+}
+/* tahtanın üst yüzünde akan su şeridi (u: tahta boyunca, w: 0..1 derinlik) */
+function rivPath(u0,uf,hwf){
+  if(uf-u0<1)return['','',''];
+  const T_=[],B_=[],H1=[],H2=[];
+  for(let u=u0;u<=uf;u+=3){const k=Math.sqrt(clamp((u-u0)/6,0,1)),hw=hwf(u)*k;T_.push([u,.5-hw]);B_.push([u,.5+hw]);H1.push([u,.5-hw*.5]);H2.push([u,.5+hw*.55])}
+  const hwE=hwf(uf),ru=hwE*17,cap=[];
+  for(let k=-6;k<=6;k++){const ph=k/6*Math.PI/2;cap.push([uf+ru*Math.cos(ph),.5+hwE*Math.sin(ph)])}
+  const f=v=>v[0].toFixed(1)+','+v[1].toFixed(3);
+  return['M'+T_.map(f).join(' L')+' L'+cap.map(f).join(' L')+' L'+B_.reverse().map(f).join(' L')+'Z','M'+H1.slice(2).map(f).join(' L'),'M'+H2.slice(3,-2).map(f).join(' L')];
+}
+function puddlePath(c,Ru,Rw,now){
+  const P_=[],H_=[];
+  for(let k=0;k<=40;k++){const ph=k/40*Math.PI*2,r=1+.05*Math.sin(3*ph+now/500)+.04*Math.sin(5*ph+1.3);P_.push([Math.max(-L+1,c+Ru*r*Math.cos(ph)),.5+Rw*r*Math.sin(ph)])}
+  for(let k=0;k<=10;k++){const ph=Math.PI*(1.1+k/10*.6);H_.push([Math.max(-L+3,c+Ru*.72*Math.cos(ph)),.5+Rw*.72*Math.sin(ph)])}
+  const f=v=>v[0].toFixed(1)+','+v[1].toFixed(3);
+  return['M'+P_.map(f).join(' L')+'Z','M'+H_.map(f).join(' L'),''];
+}
+function spray(b,x,y,n,dir,pow){
+  for(let k=0;k<n;k++){
+    const c=el('circle',{cx:x,cy:y,r:(.8+Math.random()*1.4).toFixed(2),fill:'#4aa6e4','fill-opacity':.9,stroke:'#0f4c80','stroke-opacity':.6,'stroke-width':.4},b.fx);
+    const vx=(dir+(Math.random()-.5)*1.6)*pow*(.6+Math.random()),vy=-(1+Math.random()*1.5)*pow,t0=performance.now();
+    const st=now=>{const t=(now-t0)/1000;if(t>.55||!c.isConnected){c.remove();return}
+      c.setAttribute('cx',x+vx*60*t);c.setAttribute('cy',y+vy*60*t+300*t*t);c.setAttribute('opacity',1-t/.55);requestAnimationFrame(st)};
+    requestAnimationFrame(st);
+  }
+}
+function clearRun(b){
+  b.token++;b.running=false;b.alive=false;b.time=null;
+  for(const e of [b.film,b.filmHi,b.riv,b.rivHi,b.rivHi2,b.pour,b.pourHi,b.fall,b.fallHi])e.setAttribute('d','');
+  b.glass.setAttribute('opacity',0);b.fx.innerHTML='';
+  drawWater(b,0,0);
+  b.timer.textContent='0,0 sn';b.speed.textContent='Hazır!';b.medal.textContent='';
+}
+function startDrop(b){
+  if(b.running)return;
+  clearRun(b);
+  const tok=b.token;b.running=true;
+  const GS=1.4;
+  const T0=performance.now(),pourAt=POUR_IN,flowAt=POUR_IN+GROW,pourEnd=flowAt+POUR_LEN;
+  let arrived=null,fallEnd=null,lastDrip=0,splashed=false,amp=0,done=false,p=0,pk=0,tAcc=0,last=T0;
+  b.alive=true;
+  b.speed.textContent='Su dökülüyor…';
+  const frame=now=>{
+    if(tok!==b.token)return;
+    const ms=now-T0,ph=now/90,dt=Math.min(.05,(now-last)/1000);last=now;
+    const a=b.angle,flatNow=a<=CRIT;
+    const P=M(b,S0,.5),G={x:P.x+36,y:P.y-56};
+    /* bardak */
+    let r;
+    if(ms<pourAt)r=-115*ease(ms/pourAt);
+    else if(ms<pourEnd+DETACH)r=-115+Math.sin(now/120)*1.5;
+    else r=-115*(1-ease(clamp((ms-pourEnd-DETACH)/BACK,0,1)));
+    const gop=ms<120?ms/120:ms>pourEnd+DETACH+BACK?1-clamp((ms-pourEnd-DETACH-BACK)/FADE,0,1):1;
+    b.glass.setAttribute('opacity',gop);
+    b.glass.setAttribute('transform',`translate(${G.x},${G.y}) scale(${GS}) rotate(${r},0,-17)`);
+    const pp=clamp((ms-pourAt)/(pourEnd-pourAt),0,1);
+    b.gw.setAttribute('transform',`rotate(${-r},0,-17) translate(0,${(16*pp).toFixed(2)})`);
+    /* bardaktan dökülen su */
+    const rr=r*Math.PI/180,lip={x:G.x+GS*((-13)*Math.cos(rr)-(-17)*Math.sin(rr)),y:G.y+GS*(-17+(-13)*Math.sin(rr)+(-17)*Math.cos(rr))};
+    const C={x:lip.x-7,y:lip.y+(P.y-lip.y)*.35};
+    if(ms>=pourAt&&ms<pourEnd+DETACH+300){
+      const head=clamp((ms-pourAt)/GROW,0,1),tail=ms>pourEnd?clamp((ms-pourEnd)/DETACH,0,1):0;
+      const thin=ms>pourEnd-250?clamp(1-(ms-pourEnd+250)/400,.35,1):1;
+      const [d,h]=streamPath(lip,C,{x:P.x+1,y:P.y},tail*tail,head,6.5*thin,4.4*thin,.7,ph);
+      b.pour.setAttribute('d',d);b.pourHi.setAttribute('d',h);
+      if(head>=1&&!splashed){splashed=true;spray(b,P.x,P.y,7,flatNow?0:-.5,1.1);}
+      if(head>=1&&tail===0&&now-lastDrip>140){lastDrip=now;spray(b,P.x,P.y,1+(Math.random()*2|0),0,.7)}
+    }else{b.pour.setAttribute('d','');b.pourHi.setAttribute('d','')}
+    /* tahta üstünde akış: açı her karede yeniden okunur */
+    const pouring=ms>=flowAt&&ms<pourEnd+DETACH;
+    const base=ms<pourEnd+200?3.6:Math.max(1.6,3.6-(ms-pourEnd-200)/700);
+    if(ms>=flowAt){
+      let v=0;
+      if(arrived===null){
+        tAcc+=dt;
+        if(!flatNow){const f=(Math.sin(a*Math.PI/180)-MU)/(1-MU),raw=0.9/Math.pow(f,1.8),TT=raw>6?6+2*Math.log(raw/6):raw;v=1/TT;p=Math.min(1,p+v*dt)}
+        else pk=Math.min(1,pk+dt/2);
+      }
+      let dd;
+      if(flatNow&&p<.02){
+        const kk=1-(1-pk)**2;dd=puddlePath(S0+10,8+40*kk,Math.min(.44,.15+.3*kk),now);
+      }else{
+        const pd=arrived!==null?1:p,uf=S0+pd*(SEND-S0),u0=S0-6;
+        const hw0=ms<pourEnd+200?.25:Math.max(.16,.25-(ms-pourEnd-200)/6000);
+        dd=rivPath(u0,Math.min(SEND,uf),u=>hw0+(arrived===null&&v>0?.07*Math.exp(-1*((u-uf)/9)**2):0)+(pouring?.15*Math.exp(-1*((u-S0)/12)**2):0)+.012*Math.sin(u*.25-now/150));
+      }
+      b.riv.setAttribute('d',dd[0]);b.rivHi.setAttribute('d',dd[1]);b.rivHi2.setAttribute('d',dd[2]);
+      if(arrived===null){
+        b.timer.textContent=fmt(tAcc);
+        if(p>=1){arrived=ms;finish(b,tAcc)}
+        else if(flatNow&&!done&&ms>pourEnd+1200){done=true;finish(b,null)}
+      }
+    }
+    /* oluğa dökülen su */
+    if(arrived!==null){
+      const since=ms-arrived,F=M(b,1,.5);
+      if(fallEnd===null&&ms>pourEnd+DETACH+250&&since>500)fallEnd=ms;
+      const head=clamp(since/200,0,1),tail=fallEnd===null?0:clamp((ms-fallEnd)/260,0,1);
+      const E={x:clamp(F.x+16,212,276)+DX*.5,y:277-b.level+DY*.5},Cf={x:F.x+10,y:F.y+2};
+      if(tail<1){
+        const thick=fallEnd===null?(pouring||ms<pourEnd+DETACH+250?1:.6):.6;
+        const [d,h]=streamPath(F,Cf,E,tail*tail,head,5.5*thick,4.2*thick,.5,ph);
+        b.fall.setAttribute('d',d);b.fallHi.setAttribute('d',h);
+        if(head>=1){b.level=Math.min(34,b.level+.11);amp=Math.min(2.4,amp+.25);if(Math.random()<.12)spray(b,E.x,E.y,1,(Math.random()-.5)*2,.8)}
+        if(head>=1&&since<230)spray(b,E.x,E.y,1,0,1.2)
+      }else{b.fall.setAttribute('d','');b.fallHi.setAttribute('d','')}
+    }
+    amp*=.965;drawWater(b,amp,now/110);
+    const glassGone=ms>pourEnd+DETACH+BACK+FADE;
+    const fallGone=arrived===null||(fallEnd!==null&&ms-fallEnd>300);
+    if(glassGone&&fallGone&&amp<.05&&(arrived!==null||(done&&!b.free))){b.alive=false;return}
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
+function finish(b,t){
+  b.running=false;b.time=t;
+  const lb=label(b.angle);
+  if(t===null){b.timer.textContent='—';b.speed.innerHTML='<b>🚫</b> Gitmedi, yerinde kaldı'}
+  else{b.timer.textContent=fmt(t);b.speed.innerHTML=b.free?'<b>✅</b> Oluğa ulaştı':b.angle>=80?'<b>🐆</b> Çok hızlı!':'<b>🐇</b> Hızlı'}
+  if(b.free){
+    say(t===null?'s_duz':b.angle>=80?'s_dik':b.angle>=35?'s_cok':'s_biraz');
+    return;
+  }
+  if(state.phase==='racing'){
+    if(t!==null){state.arrivals++;b.medal.textContent=['🥇','🥈','🥉'][state.arrivals-1]||'';if(state.arrivals===1)state.winner=b}
+    if(++state.done===3)setTimeout(endRace,500);
+    return;
+  }
+  say(t===null?'duz':b.angle>=80?'dik':'egimli');
+}
+
+/* ---------- taşıma (sürükle-bırak) ---------- */
+function cupDown(b,e){
+  if(state.phase!=='free')return;
+  e.preventDefault();
+  const sx=e.clientX,sy=e.clientY;let moved=false,ghost=null;
+  const mv=ev=>{if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>10){moved=true;ghost=document.createElement('div');ghost.className='ghost';ghost.innerHTML=`<svg viewBox="-16 -38 32 40" width="44" height="55"><path d="M-13,-34 L13,-34 L10,0 L-10,0Z" fill="#e8f6ff" stroke="#8db9d8" stroke-width="2.5"/><path d="M-11.4,-22 L11.4,-22 L9.8,-1.5 L-9.8,-1.5Z" fill="#3aa3e8"/></svg>`;document.body.appendChild(ghost)}
+    if(ghost){ghost.style.left=ev.clientX+'px';ghost.style.top=ev.clientY+'px'}};
+  const up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);
+    if(ghost)ghost.remove();
+    if(ev.type==='pointercancel')return;
+    if(!moved){startDrop(b);return}
+    const hit=document.elementFromPoint(ev.clientX,ev.clientY),c=hit&&hit.closest('.card');
+    if(c)startDrop(boards[+c.dataset.i]);};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);
+}
+
+/* ---------- tahmin ve yarış ---------- */
+function anyRunning(){return boards.some(b=>b.running)}
+function setControls(){
+  const free=state.phase==='free';
+  boards.forEach(b=>{b.cup.disabled=!free;b.steppers.forEach(p=>p.disabled=!free);if(b.range)b.range.disabled=!free});
+  $('race').disabled=!free;
+}
+$('race').addEventListener('click',()=>{
+  if(anyRunning())return;
+  state.phase='predict';state.predict=null;
+  boards.forEach(b=>{clearRun(b);b.card.classList.remove('chosen')});
+  document.body.classList.add('predicting');setControls();
+  $('boards').scrollIntoView({behavior:'smooth',block:'start'});
+  say('tahmin');
+});
+function choose(b){
+  state.predict=b;b.card.classList.add('chosen');
+  document.body.classList.remove('predicting');state.phase='countdown';
+  say('secim');
+  const c=$('count');
+  setTimeout(()=>{if(state.phase!=='countdown')return;say('sayim');
+    [[120,3],[1180,2],[2290,1]].forEach(([ms,n])=>setTimeout(()=>{if(state.phase!=='countdown')return;c.textContent=n;c.style.display='grid'},ms));
+    setTimeout(()=>{if(state.phase!=='countdown')return;c.style.display='none';startRace()},3380);
+  },1300);
+}
+function startRace(){
+  state.phase='racing';state.arrivals=0;state.done=0;state.winner=null;
+  fixedBoards.forEach(b=>startDrop(b));
+}
+function endRace(){
+  const p=state.predict,w=state.winner;
+  state.phase='free';setControls();
+  if(w&&(p===w||(p.time!==null&&Math.abs(p.time-w.time)<.05))){
+    state.stars++;$('stars').textContent='⭐ '+state.stars;confetti();
+    say('dogru')}
+  else say('yanlis');
+  setTimeout(()=>p&&p.card.classList.remove('chosen'),2500);
+}
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  for(let k=0;k<28;k++){const s=document.createElement('span');s.className='conf';s.textContent=k%2?'⭐':'💧';s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),3400)}
+}
+
+$('reset').addEventListener('click',()=>{
+  state.phase='free';$('count').style.display='none';document.body.classList.remove('predicting');
+  boards.forEach((b,i)=>{clearRun(b);b.card.classList.remove('chosen');b.level=0;drawWater(b,0,0);setAngle(b,b.free?45:FIXED[i])});
+  setControls();
+  say(location.hash==='#kendi-tahtam'?'serbest':'bastan');
+});
+$('sound').addEventListener('click',e=>{
+  state.sound=!state.sound;e.currentTarget.textContent='Ses: '+(state.sound?'açık':'kapalı');e.currentTarget.setAttribute('aria-pressed',state.sound);
+  if(!state.sound&&cur)cur.pause();
+});
+$('again').addEventListener('click',()=>{if(curKey)play(curKey);else say('giris')});
+function show(){
+  const free=location.hash==='#kendi-tahtam';
+  if(state.phase!=='free'){$('reset').click()}
+  $('v1').hidden=free;$('v2').hidden=!free;
+  $('race').hidden=free;$('stars').hidden=free;
+  boards.forEach(clearRun);
+  scrollTo(0,0);$('toMain').setAttribute('aria-selected',!free);$('toFree').setAttribute('aria-selected',free);
+  say(free?'serbest':'giris');
+}
+$('toFree').addEventListener('click',()=>{location.hash='kendi-tahtam'});
+$('toMain').addEventListener('click',()=>{history.replaceState(null,'',location.pathname+location.search);show()});
+addEventListener('hashchange',show);
+if(location.hash==='#kendi-tahtam')show();
+setControls();
+}
+</script>
+</body>
+</html>
